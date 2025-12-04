@@ -1,0 +1,112 @@
+/* Estilos generales del cuerpo */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #000; /* Fondo oscuro como en el video */
+    overflow: hidden; /* Oculta barras si la animación se sale un poco */
+}
+
+/* ------------------- */
+/* REGLAS DEL FRAGMENTO EN LA IMAGEN */
+/* ------------------- */
+
+.tree {
+    position: relative;
+    height: 60vmin;
+    width: 25vmin;
+    /* La base del árbol (puedes añadir un cono verde si quieres, esto es el centro) */
+    transform-style: preserve-3d;
+    -webkit-animation: spin 2s infinite linear;
+    animation: spin 2s infinite linear; /* ANIMACIÓN PRINCIPAL DE ROTACIÓN */
+}
+
+.tree_light {
+    transform-style: preserve-3d;
+    position: absolute;
+    width: 1vmin;
+    height: 1vmin;
+    /* Esto parece ser el emisor de las partículas/luces */
+}
+
+/* Las luces/partículas/chispas que caen - Esto es una suposición basada en el efecto */
+.tree_light::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(white, red);
+    border-radius: 50%;
+    /* Posiciona y anima las partículas */
+    transform: translateZ(-5px) scale(1) rotateX(90deg);
+    animation: sparkle 1s infinite alternate; /* Necesitas definir 'sparkle' */
+}
+
+
+/* Código adicional para las luces que se ven en el video */
+/* Esto imita el efecto de partículas de luz que caen */
+.tree_light {
+    /* Define varias sombras para simular múltiples luces en 3D */
+    box-shadow: 
+        0 0 10px red, 
+        0 0 20px pink, 
+        0 0 30px white,
+        -5vmin -5vmin 20px 5px rgba(255, 0, 0, 0.5), /* Simulación de partículas */
+        5vmin -10vmin 15px 3px rgba(255, 255, 255, 0.8),
+        -2vmin -20vmin 25px 5px rgba(255, 0, 0, 0.5),
+        3vmin -35vmin 15px 3px rgba(255, 255, 255, 0.8),
+        -1vmin -50vmin 10px 5px rgba(255, 0, 0, 0.5);
+    
+    animation: sparkle 1.5s infinite linear;
+    transform: rotateX(80deg) translateZ(10vmin);
+}
+
+
+/* ESTRELLA EN LA CIMA - Simulación con CSS */
+.tree::before {
+    content: '⭐'; /* O puedes usar un elemento HTML */
+    position: absolute;
+    top: -5vmin; /* La posiciona sobre el árbol */
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 5vmin;
+    filter: drop-shadow(0 0 10px gold) drop-shadow(0 0 20px yellow);
+    z-index: 10;
+}
+
+
+/* ------------------- */
+/* REGLAS DE ANIMACIÓN (KEYFRAMES) */
+/* ------------------- */
+
+/* 1. Animación de Rotación (Spin) */
+@keyframes spin {
+    from {
+        transform: rotateY(0deg);
+    }
+    to {
+        transform: rotateY(360deg);
+    }
+}
+
+/* 2. Animación de Brillo/Partículas (Sparkle) - Asumiendo que esta es la animación */
+@keyframes sparkle {
+    0% {
+        opacity: 0.5;
+        transform: translateZ(-50vmin) scale(0.5); /* Las partículas están lejos */
+        filter: blur(5px);
+    }
+    50% {
+        opacity: 1;
+        transform: translateZ(0vmin) scale(1.2); /* Las partículas están cerca */
+        filter: blur(0px);
+    }
+    100% {
+        opacity: 0.5;
+        transform: translateZ(-50vmin) scale(0.5);
+        filter: blur(5px);
+    }
+}
